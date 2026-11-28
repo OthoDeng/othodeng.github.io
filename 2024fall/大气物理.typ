@@ -8,10 +8,6 @@
   author: "Otto Deng"
 )
 
-#show link: it => {
-  set text(fill: blue)
-  underline(it)
-}
 
 
 

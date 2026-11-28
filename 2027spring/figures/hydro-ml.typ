@@ -1,10 +1,9 @@
 #import "@preview/cetz:0.5.2": canvas, draw
 #import "@preview/cetz-plot:0.1.4": plot
 
-#let ink = rgb("30343b")
-#let blue = rgb("487a9b")
-#let teal = rgb("438b83")
-#let violet = rgb("88739e")
+#let ink = rgb("1f2933")
+#let primary = rgb("e4572e")
+#let secondary = rgb("6b7280")
 #let guide = rgb("d8dde1")
 
 #let plot-style() = draw.set-style(axes: (
@@ -42,9 +41,9 @@
   block(width: 100%, breakable: false, fill: white, inset: 6pt)[
     #grid(
       columns: (1fr, 1fr, 1fr), gutter: 10pt,
-      activation-panel("a", "ReLU", z => calc.max(0, z), blue, (-0.2, 4.2), 2),
-      activation-panel("b", "Sigmoid", z => 1 / (1 + calc.exp(-z)), teal, (-0.05, 1.05), 0.5),
-      activation-panel("c", "tanh", z => calc.tanh(z), violet, (-1.1, 1.1), 1),
+      activation-panel("a", "ReLU", z => calc.max(0, z), primary, (-0.2, 4.2), 2),
+      activation-panel("b", "Sigmoid", z => 1 / (1 + calc.exp(-z)), primary, (-0.05, 1.05), 0.5),
+      activation-panel("c", "tanh", z => calc.tanh(z), primary, (-1.1, 1.1), 1),
     )
   ],
   caption: [激活函数的输入—输出关系。三个面板采用相同输入范围，纵轴范围分别标注。ReLU 在负值区间输出零；Sigmoid 和 tanh 在两端逐渐饱和，梯度接近零。曲线直接由函数表达式计算。],
@@ -73,19 +72,19 @@
         }, domain: (0, 2 * calc.pi), samples: 181,
           style: (stroke: ink + 0.9pt))
         if rotated {
-          plot.add(((-2.7, 0), (2.7, 0)), style: (stroke: blue + 1.1pt))
-          plot.add(((0, -1.2), (0, 1.2)), style: (stroke: violet + 1.1pt))
+          plot.add(((-2.7, 0), (2.7, 0)), style: (stroke: primary + 1.1pt))
+          plot.add(((0, -1.2), (0, 1.2)), style: (stroke: secondary + 1.1pt))
           plot.annotate(resize: false, {
-            content((1.7, 1.55), text(blue)[Keep PC1])
+            content((1.7, 1.55), text(primary)[Keep PC1])
           })
         } else {
           let d = 2.7 / calc.sqrt(2)
-          plot.add(((-d, -d), (d, d)), style: (stroke: blue + 1.1pt))
+          plot.add(((-d, -d), (d, d)), style: (stroke: primary + 1.1pt))
           let e = 1.2 / calc.sqrt(2)
-          plot.add(((-e, e), (e, -e)), style: (stroke: violet + 1.1pt))
+          plot.add(((-e, e), (e, -e)), style: (stroke: secondary + 1.1pt))
           plot.annotate(resize: false, {
-            content((2.15, 2.25), text(blue)[PC1])
-            content((-1.35, 1.2), text(violet)[PC2])
+            content((2.15, 2.25), text(primary)[PC1])
+            content((-1.35, 1.2), text(secondary)[PC2])
           })
         }
       },

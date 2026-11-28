@@ -1,5 +1,8 @@
 #import "@preview/ctheorems:1.1.3": *
 #import "@preview/showybox:2.0.4": showybox
+#import "/templates/page.typ": is-web-target, is-html-target, web-font, main-color, dash-color, muted-color, rule-color, label-font
+
+#let note-font = if is-web-target { web-font } else { "Charter" }
 
 #let colors = (
   rgb("#9E9E9E"),
@@ -28,10 +31,10 @@
   subtitle: "",
   author: "",
   abstract: none,
-  accent: colors.at(6),
+  accent: if is-web-target { dash-color } else { colors.at(6) },
   body,
 ) = {
-  set document(title: title)
+  set document(title: title) if not is-html-target
 
   show: thmrules
 
@@ -39,34 +42,46 @@
 
   set heading(numbering: "1.")
   show heading: it => {
-    set text(font: "Charter")
+    if is-html-target { return it }
+    set text(font: note-font)
     set par(first-line-indent: 0em)
 
     if it.numbering != none {
-      text(accent, weight: 500)[#sym.section]
+      if not is-web-target { text(accent, weight: 500)[#sym.section] }
 
       text(accent)[#counter(heading).get().map(str).join(".")]
     }
     it.body
   }
 
-  set text(font: "Charter", lang: "en")
+  set text(font: note-font, lang: "en")
 
   show math.equation: set text(weight: 400)
 
 
   // Title row.
-  align(center)[
-    #set text(font: "Charter")
-    #block(text(weight: 700, 25pt, title))
+  if is-html-target {
+    html.elem("header", attrs: (class: "article-header"), [
+      #html.elem("h1", title)
+      #if subtitle != none and subtitle != "" { html.elem("p", subtitle) }
+      #if author != none and author != "" { html.elem("p", attrs: (class: "byline"), author) }
+    ])
+  } else { align(if is-web-target { left } else { center })[
+    #set text(font: note-font)
+    #block(text(weight: if is-web-target { 600 } else { 700 }, if is-web-target { 36pt } else { 25pt }, title))
     #v(0.4em, weak: true)
     #if subtitle != none [#text(18pt, weight: 500)[#subtitle]]
     #v(0.3em, weak: true)
-    #if author != none [#text(14pt)[by #author]]
+    #if author != none [
+      #set text(font: label-font, fill: muted-color) if is-web-target
+      #text(14pt)[by #author]
+    ]
 
-  ]
+  ] }
 
-  if abstract != none [#align(center)[#abstract]]
+  if abstract != none {
+    if is-html-target { html.elem("section", abstract) } else { align(center, abstract) }
+  }
 
   set outline(indent: 1em)
 
@@ -74,27 +89,27 @@
   show outline: set par(first-line-indent: 0em)
 
   show outline.entry.where(level: 1): it => {
-    text(font: "Charter", accent)[#strong[#it]]
+    text(font: note-font, accent)[#strong[#it]]
   }
   show outline.entry: it => {
-    text(font: "Charter", accent)[#it]
+    text(font: note-font, accent)[#it]
   }
 
 
   // Main body.
   set par(
-    justify: true,
-    first-line-indent: 1em,
+    justify: not is-web-target,
+    first-line-indent: if is-web-target { 0em } else { 1em },
   )
 
   body
 }
 
 #let thmtitle(t, color: rgb("#000000")) = {
-  text(font: "Charter", weight: "semibold", fill: color)[#t]
+  text(font: note-font, weight: "semibold", fill: if is-web-target { dash-color } else { color })[#t]
 }
 #let thmname(t, color: rgb("#000000")) = {
-  text(font: "Charter", fill: color)[(#t)]
+  text(font: note-font, fill: if is-web-target { main-color } else { color })[(#t)]
 }
 
 #let thmtext(t, color: rgb("#000000")) = {
@@ -104,7 +119,7 @@
   }
   t = a.join()
 
-  text(font: "Libertinus Serif", fill: color)[#t]
+  text(font: if is-web-target { web-font } else { "Libertinus Serif" }, fill: if is-web-target { main-color } else { color })[#t]
 }
 
 #let thmbase(
@@ -137,6 +152,17 @@
     }
     title = titlefmt(title)
     body = bodyfmt(body)
+    if is-html-target {
+      return html.elem("div", attrs: (class: "theorem"), [#strong[#title#name.] #body])
+    }
+    if is-web-target {
+      return block(
+        width: 100%,
+        stroke: (left: 0.75pt + rule-color),
+        inset: (left: 0.8em, y: 0.4em),
+        [#title#name#titlefmt(separator)#body],
+      )
+    }
     pad(
       ..padding,
       showybox(

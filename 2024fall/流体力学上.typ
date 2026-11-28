@@ -3,10 +3,6 @@
 #show: book-page.with(title: "流体力学")
 
 
-#show link: it => {
-  set text(fill: blue)
-  underline(it)
-}
 
 
 

@@ -3,10 +3,6 @@
 #show: book-page.with(title: "数理方程")
 
 
-#show link: it => {
-  set text(fill: blue)
-  underline(it)
-}
 
 
 #outline()
@@ -172,6 +168,7 @@ $ = 1 / (2 a) integral_0^t integral_(x - a(t - tau))^(x + a(t - tau)) sin zeta d
 $ = 1 / (2 a) integral_0^t [ cos(x - a(t - tau)) - cos(x + a(t - tau)) ] d tau $
 $ = 1 / a integral_0^t sin x sin a(t - tau) d tau = 1 / a^2 sin x [1 - cos a t] $
 
-#rect(fill: rgb("eef7fa"), width: 100%, inset: 8pt)[
+#import "../templates/page.typ": note-fill
+#rect(fill: note-fill, stroke: none, width: 100%, inset: 8pt)[
   $ u(x, t) = cos a t cos x + x t + 1 / a^2 sin x [1 - cos a t] $
 ]

@@ -1,144 +1,46 @@
 #import "../book.typ": book-page
-#import "/packages/preview/dvdtyp/1.0.1/dvd.typ": *
+#import "/packages/preview/dvdtyp/1.0.1/dvd.typ": dvdtyp
 #show: book-page.with(title: "GCA2")
+#show: dvdtyp.with(title: "The 2nd GEOS-Chem Asia Meeting (GCA2) Quick notes", author: "Otto Deng")
 
-#show: dvdtyp.with(
-  title: "The 2nd GEOS-Chem Asia Meeting (GCA2) Quick notes",
-  author: "Otto Deng"
-)
-#outline()
+Nanjing, 19–21 May 2025. These notes cover four model tutorials from the #link("https://geoschem.github.io/gca2-presentations.html")[meeting program].
 
+= WRF-GC: regional air quality
 
-= Running GEOS-Chem with WRF (WRF-GC)
-fuzm\@sustech.edu.cn
+WRF supplies the weather and transport on a regional grid. GEOS-Chem computes the chemistry, and HEMCO supplies emissions. For a pollution episode, check the simulated winds alongside the pollutant concentrations: a misplaced plume can reflect a transport error.
 
-#definition()[
-  WRF + GEOS-Chem
-  
-  pyisical options, atm chem 
-]
-== Why using WRF-GC?
-- Online two-way coupling mmeteorology-chemistry model
-- Regional atmospheric chem and air quality modeling
+For WRF version 4, start in the configured source environment, with MPI and NetCDF available. From the WRF directory:
 
-Rapidly capture the reginal patterns. 
-
-- Easier than WRF-Chem: Pre-defined chemistry options
-
-== Installation
-
-=== Environment Configuration
-- Compliler: `Fortran`
-- MPI Library: `OpenMPI`,`MVAPICH`
-- NetCDF: `NetCDF4`
-
-=== Downloading 
-```shell 
-wrf-gc/
-  - WRF/
-
-```
-
-=== Compling WRF-GC
-*Configuring WRF compile*
-
-Go to the `WRF` folder:
-```
+```sh
 ./configure
-```
-
-Installing the GEOS-Chem species into WRF
-
-Go to the `WRF/chem` folder and run `make install_registry`.
-
-It should look like this:
-  ```shell 
-WRF/chem$ ls
-chem_driver.F           Makefile                gc              config
-wrfgc_convert_state_mod.F ...
-  ```
-
-*Compiling WRF-GC*
-
-Go back to the `wrf-gc` folder and run:
-```
+make -C chem install_registry
 ./compile em_real
 ```
 
-Wait patiently. The process may take up to 2 - 4 hours depending on your system. 
+Choose the distributed-memory option (`dmpar`). Check that the build produced `main/real.exe` and `main/wrf.exe`. The run has three stages:
 
-When successful, you should see the following message:
-```shell
-==========================================================================
-build started:   Sun Apr 15 12:00:00 CST 2018
-build completed: Sun Apr 15 13:00:00 CST 2018
---->                  Executables successfully built                  <---
--rwxrwxr-x 1 hplin hplin 63670720 Apr 15 05:34 main/ndown.exe
--rwxrwxr-x 1 hplin hplin 63753008 Apr 15 05:35 main/real.exe
--rwxrwxr-x 1 hplin hplin 62683008 Apr 15 05:34 main/tc.exe
--rwxrwxr-x 1 hplin hplin 71153896 Apr 15 05:34 main/wrf.exe
-==========================================================================
-```
++ Build and run WPS to prepare meteorological fields for the chosen domain and dates.
++ Match `namelist.input` to the WPS domain and run `real.exe`. Add chemical initial and boundary conditions with `mozbc`.
++ Check the emissions paths in `HEMCO_Config.rc`, then run `wrf.exe`. Check the first `wrfout` file for the expected time and chemical species.
 
-*Compiling WPS*
-+ Go one level up and then into the `WPS` folder.
-+ Run `./configure`.
-+ Run `./compile`.
+#link("https://wrfgc.readthedocs.io/en/latest/preflight-checklist.html")[WRF-GC build and run checklist]
 
-```
-./make_mozbc
-```
+= GCHP: global transport at regional detail
 
-Running WPS
+GCHP distributes a global simulation across MPI processes. A C60 grid has six faces, each with $60 times 60$ cells. Stretching concentrates cells near a chosen longitude and latitude while keeping the domain global. With stretch factor 3, the resolution near the target is approximately C180.
 
-Configuring WRF-GC input
+To set up a run, build GCHP with a consistent compiler and MPI environment, create a run directory, and choose the grid and simulation dates. For a stretched grid, use a restart file on that same grid. Check the target location on a map before submitting a long run.
 
-`HEMCO_Config.rc` 
+#link("https://gchp.readthedocs.io/en/stable/supplement/stretched-grid.html")[GCHP stretched-grid example]
 
-`geochem_config.yml`
+= Adjoint: which emissions influence a receptor?
 
-`namelist.input`
+Choose one scalar quantity, such as mean surface PM2.5 in a city over one week. A forward run estimates that mean. The adjoint works backward through the simulation to estimate how the mean changes with emissions at each location and time.
 
-Running WRF-GC
+For a small emission change $Delta E$, the predicted response is $Delta J approx (partial J / partial E) Delta E$. Check the sign and magnitude with a forward perturbation before using the sensitivity to assess emission controls.
 
-```
+= GEOS-Chem within CESM: chemistry in a climate experiment
 
-```
+In this configuration, CESM's atmospheric component transports tracers and supplies meteorological fields to GEOS-Chem. This lets a climate experiment follow changes in composition as atmospheric conditions evolve.
 
-= Working with the high-performance GEOS-Chem (GCHP)
-
-== Introduction to GCHP
-- GGCHP can be run on muktiple nodes
-- GCHP has good scaalability
-
-
-#definition("Gube-sphere grid")[
-  The globe is divided into 6 faces, like a cube
-
-  The resolution is decribed as CN.
-]
-Feature: grid-stretching
-
-- Target long $T_theta$
-- Target lat $T_phi$
-- Stretch factor $S$
-
-The finnest resolution is $"CN" times S$
-
-The coarsest resolution is $"CN"/S$
-
-A good alternative to nested-grid simulation by GC classic
-
-= Usage of GCHP
-Build the Environment with Spack(simiilar to conda)
-
-
-
-
-= Working with the GEOS-Chem adjoint
-
-== When to use an adjoint model?
-+ 
-
-
-= Running GC within CESM
+For an emissions experiment, use the same grid, chemistry and forcing in the control and perturbation cases. Change the selected emissions, then compare the same diagnostic over the same period. Record whether the meteorology was prescribed or allowed to evolve when interpreting the difference.

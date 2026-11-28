@@ -221,6 +221,7 @@ Extention: #highlight("聚类、EOF、神经网络")
 The last thing you write, written finally. 100~150 words, no citing, avoid "I", No copying the conclusion.
 
 === Plain Language Summary (Optional)
+State the question, the observation, and why the result matters. For a satellite temperature study, say whether the instrument measures the surface or a layer of the atmosphere.
 
 == Introduction
 
@@ -248,6 +249,7 @@ Further modeling studies are needed to fully understand ...
 ```
 
 === Data Availability Statement
+Give the product name, version, dates used, and DOI or archive link. List any quality flags applied so another reader can select the same observations.
 
 == References
 Do follow the citation standard.

@@ -20,6 +20,19 @@ if [ ! -s .build-check/source-han-serif-font-assets.tar.gz ]; then
 fi
 tar -xzf .build-check/source-han-serif-font-assets.tar.gz -C assets/fonts
 
-"$shiroa_binary" build --path-to-root / --font-path assets/fonts
+for weight in Regular Bold; do
+  font="SourceHanSansCN-$weight.otf"
+  if [ ! -s "assets/fonts/$font" ]; then
+    curl --fail --location --silent --show-error \
+      "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/2.005R/SubsetOTF/CN/$font" \
+      --output ".build-check/$font.download"
+    mv ".build-check/$font.download" "assets/fonts/$font"
+  fi
+done
+
+"$shiroa_binary" build --mode static-html --path-to-root / --font-path assets/fonts
+cp templates/reader.css templates/chapter-tree.js book/internal/
+# 已有课程书签继续使用当前的课程入口。
+cp "book/2025fall/气象统计实习报告一.html" "book/2025fall/气象统计.html"
 test -s book/index.html
 test -s book/internal/typst_ts_renderer_bg.wasm

@@ -5,7 +5,6 @@
 #show: book-page.with(title: "Introduction")
 #show: profile
 
-#set par(justify: false, leading: 0.75em, spacing: 1em)
 
 
 = Kaihuai (Otto) Deng
@@ -33,7 +32,6 @@ I use satellite observations, reanalysis, and numerical models to study *hydrocl
 ]
 
 #v(0.7em)
-#line(length: 100%, stroke: 0.8pt)
 
 = Recent News
 

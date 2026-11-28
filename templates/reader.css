@@ -1,0 +1,253 @@
+html.light {
+  --bg: #f5f0eb;
+  --fg: #3d3d3d;
+  --links: #46677a;
+  --reader-muted: #706357;
+  --reader-rule: #d9d0c6;
+  --reader-block: #ece7df;
+}
+
+html.rust {
+  --bg: #faf3e7;
+  --fg: #392d26;
+  --links: #79543c;
+  --reader-muted: #716055;
+  --reader-rule: #d6c4b3;
+  --reader-block: #efe3d4;
+}
+
+html.coal { --bg: #292c29; --links: #accaaf; }
+html.navy { --bg: #263239; --links: #b0cbd6; }
+html.ayu { --bg: #252320; --links: #d4bb9f; }
+html:is(.coal, .navy, .ayu) {
+  --fg: #e6e4df;
+  --reader-muted: #c0beb5;
+  --reader-rule: color-mix(in srgb, var(--fg) 22%, var(--bg));
+  --reader-block: color-mix(in srgb, var(--bg) 88%, white);
+}
+
+html[class] {
+  --icons: var(--reader-muted);
+  --searchbar-bg: var(--reader-block);
+  --searchbar-fg: var(--fg);
+  --searchresults-header-fg: var(--reader-muted);
+  --searchresults-li-bg: var(--reader-block);
+  --inline-code-color: var(--fg);
+  --sidebar-bg: var(--bg);
+  --sidebar-fg: var(--fg);
+  --sidebar-active: var(--links);
+  --icons-hover: var(--links);
+  --theme-popup-bg: var(--bg);
+  --theme-popup-border: var(--reader-rule);
+  --theme-hover: var(--reader-block);
+  --searchbar-border-color: var(--reader-rule);
+  --page-padding: clamp(8px, 1.6vw, 24px);
+  --reader-ui: Inter, system-ui, sans-serif;
+}
+
+body { font-family: Georgia, "Songti SC", serif; }
+#sidebar, #menu-bar, #search-wrapper { font-family: var(--reader-ui); }
+#sidebar { border-inline-end: 1px solid var(--reader-rule); }
+#sidebar .sidebar-scrollbox { padding: 16px; }
+#sidebar .chapter { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+#sidebar .part-title {
+  margin: 24px 0 6px;
+  padding: 8px 0 0;
+  border-block-start: 1px solid var(--reader-rule);
+  color: var(--reader-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#sidebar .section { box-sizing: border-box; padding-inline-start: 12px; }
+#sidebar .chapter-item { margin: 0; }
+#sidebar .chapter-item:has(> a) {
+  display: flex;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font: 400 14px/1.6 var(--reader-ui);
+  transition: background-color 150ms;
+}
+html.light { --row-hover: #efedea; }
+html.rust { --row-hover: #ede0cd; }
+html:is(.coal, .navy, .ayu) { --row-hover: color-mix(in srgb, var(--bg) 85%, var(--fg)); }
+#sidebar .chapter-item:is(:hover, :focus-within) { background: var(--row-hover); }
+#sidebar .chapter-item a { flex: 1; padding: 0; line-height: inherit; }
+#sidebar .chapter-item strong { font-weight: 400; }
+#sidebar .chapter-item a.active { color: var(--links); font-weight: 600; }
+#sidebar .chapter-item a:hover { text-decoration: none; }
+#sidebar .branch-toggle {
+  align-self: center;
+  flex: 0 0 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--sidebar-fg);
+  background: transparent;
+  cursor: pointer;
+}
+#sidebar .branch-toggle::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+#sidebar .branch-toggle[aria-expanded="true"]::before { transform: rotate(135deg); }
+.sidebar-hidden .branch-toggle { visibility: hidden; }
+
+#menu-bar.menu-bar { border-bottom: 1px solid var(--reader-rule); }
+#menu-bar .menu-title {
+  min-width: 0;
+  padding-inline: 8px;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+#content main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 24px clamp(0px, 1vw, 24px) 64px;
+  background: var(--bg);
+  font-family: "Source Serif 4", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+#content main :is(p, ul, ol) { line-height: 1.75; }
+/* shiroa 的根字号为浏览器默认字号的 62.5%。 */
+#content main:not(:has(.profile-page)) > * {
+  box-sizing: border-box;
+  max-width: 67.2rem;
+  margin-inline: auto;
+}
+#content main:not(:has(.profile-page)) > :is(figure, pre, .table-wrapper, :has(figure, .table-wrapper, pre)) {
+  max-width: 102.4rem;
+  margin-inline: auto;
+}
+#content main p { margin-block: 0 24px; }
+#content main :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.7em .55em;
+  color: var(--fg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+#content main h1 { font-size: clamp(28px, 3vw, 36px); letter-spacing: -.01em; }
+#content main h2 { font-size: 28px; }
+#content main h3 { font-size: 21px; }
+#content .article-header h1 { margin-top: 0; }
+#content :is(.byline, .publication-label, figcaption) {
+  color: var(--reader-muted);
+  font: 400 13px/1.6 var(--reader-ui);
+}
+#content :is(.article-header, nav[role="doc-toc"]) {
+  padding-block-end: 16px;
+  border-bottom: 1px solid var(--reader-rule);
+}
+#content nav[role="doc-toc"] {
+  width: 100%;
+  margin-block: 16px 40px;
+  padding: 20px clamp(16px, 3vw, 32px);
+  border-block: 1px solid var(--reader-rule);
+  background: var(--reader-block);
+  font: 400 15px/1.5 var(--reader-ui);
+}
+#content nav[role="doc-toc"] h2 { margin: 0 0 12px; font-size: 20px; }
+#content nav[role="doc-toc"] ol { margin: 0; padding-inline-start: 16px; }
+#content nav[role="doc-toc"] > ol { padding-inline-start: 0; }
+#content nav[role="doc-toc"] li > ol { border-inline-start: 1px solid var(--reader-rule); margin-inline-start: 4px; }
+#content nav[role="doc-toc"] a { display: block; padding: 3px 0; }
+#content .profile-section {
+  padding-block: 16px;
+  border-top: 1px solid var(--reader-rule);
+}
+#content .profile-section > :last-child { margin-bottom: 0; }
+#content .theorem { margin-block: 16px; padding-inline-start: 16px; border-left: 1px solid var(--reader-rule); }
+#content .note-inset { padding: 12px; background: var(--reader-block); }
+#content mark { background: transparent; color: var(--links); font-weight: 600; }
+#content figure { margin: 32px 0; text-align: center; }
+#content figcaption { margin-top: 12px; }
+#content figure :is(img, svg.typst-doc):not([role="math"] svg) { max-width: 100%; height: auto; }
+#content img { max-width: 100%; height: auto; }
+#content .block-equation { display: block; overflow-x: auto; text-align: center; }
+#content .inline-equation { max-width: 100%; vertical-align: middle; }
+#content .inline-equation svg { max-width: 100%; }
+#content .table-wrapper { overflow-x: auto; margin-block: 20px; }
+#content table {
+  margin-inline: auto;
+  border-collapse: collapse;
+  border-block: 2px solid var(--fg);
+  color: var(--fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#content table :is(th, td) { padding: 8px 12px; border: 0; text-align: start; }
+#content table :is(thead, tbody, tr, th, td) { background: transparent; }
+#content table thead, #content table:not(:has(thead)) tr:first-child { border-bottom: 1px solid var(--fg); }
+#content td:has(> .code-image:only-child) { text-align: end; }
+#content main a { color: var(--links); text-underline-offset: .16em; }
+#content a[role="doc-biblioref"] { white-space: nowrap; }
+#content [role="doc-bibliography"] { font-size: 13px; }
+#content [role="doc-bibliography"] li:target { animation: citation-target 2s ease-out; }
+@keyframes citation-target { from { background: var(--reader-block); } to { background: transparent; } }
+
+html:is(.light, .rust) .code-image.themed > .light { display: revert; }
+html:is(.light, .rust) .code-image.themed > .dark { display: none; }
+html:is(.coal, .navy, .ayu) .code-image.themed > .dark { display: revert; }
+html:is(.coal, .navy, .ayu) .code-image.themed > .light { display: none; }
+#content .expressive-code pre { border: none; border-radius: 4px; background: var(--reader-block); }
+#content .expressive-code pre > code { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.6; }
+#content :not(pre) > code { font-size: .95em; }
+#content .expressive-code .ec-line { --lineBg: var(--reader-block) !important; }
+
+#content .profile-page {
+  box-sizing: border-box;
+  max-width: 1040px;
+  margin: auto;
+  padding: clamp(24px, 6vw, 80px) clamp(12px, 5vw, 72px);
+  font: 300 16px/1.5 Inter, "Helvetica Neue", system-ui, sans-serif;
+}
+#content .profile-page > * { max-width: 34em; margin-inline: auto; }
+#content .profile-page :is(p, ul, ol) { line-height: 1.5; }
+#content .profile-page > :is(p, div, section) { margin-bottom: 40px; }
+#content .profile-page h2 {
+  margin: clamp(64px, 10vw, 160px) 0 0;
+  font: 300 26px/1.3 Inter, "Helvetica Neue", system-ui, sans-serif;
+}
+#content .profile-page > div:first-child h2 { margin-top: 0; font-size: 34px; line-height: 1.2; letter-spacing: .01em; }
+#content .profile-page strong { font-weight: 400; }
+#content .profile-page .publication-label { font: 400 12px/1.5 var(--reader-ui); letter-spacing: .12em; }
+#content .profile-page .profile-section {
+  box-sizing: border-box;
+  padding: clamp(20px, 4vw, 40px);
+  background: color-mix(in srgb, var(--bg) 92%, var(--fg));
+  border: 1px solid rgb(169 146 121 / 30%);
+  border-radius: 2px;
+  transition: border-color 700ms ease-in-out;
+}
+html:is(.light, .rust) #content .profile-section { background: rgb(255 255 255 / 60%); }
+#content .profile-section:is(:hover, :focus-within) { border-color: rgb(169 146 121 / 80%); }
+#content .profile-page a { text-decoration: underline; }
+html.light #content .profile-page a:hover { color: #4e695c; }
+body:has(.profile-page) #menu-bar .menu-title { font-family: var(--reader-ui); font-weight: 300; }
+
+:is(#sidebar, #menu-bar, #search-wrapper) :focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #content .profile-page .profile-section { transition: none; }
+  #sidebar .chapter-item { transition: none; }
+  html.js #sidebar, html.js #page-wrapper { transition: none; }
+  #content [role="doc-bibliography"] li:target { animation: none; background: var(--reader-block); }
+}

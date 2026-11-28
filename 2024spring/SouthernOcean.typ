@@ -9,11 +9,7 @@
 
 #show figure: it => it + v(10pt)
 
-// Editing the linkstyle
-#show link: it => {
-  set text(fill: blue)
-  it
-}
+#import "../templates/page.typ": is-web-target
 
 #import "../book.typ": book-page
 
@@ -267,4 +263,4 @@ NSIDC is available at: https://nsidc.org/data/.
 = References 
 #set par(justify: true, first-line-indent: 0pt);
 
-#bibliography(title:none, style:"american-psychological-association", "SO_references.bib")
+#bibliography(title: none, style: if is-web-target { "nature" } else { "american-psychological-association" }, "SO_references.bib")

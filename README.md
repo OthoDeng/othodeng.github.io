@@ -10,7 +10,7 @@ Visit [shiroa]("https://github.com/Myriad-Dreamin/shiroa") for instructions on i
 
 To serve the notes locally, run the following command in the root directory of the repository:
 ```bash
-./shiroa serve --font-path assets/fonts
+./shiroa serve --no-build
 ```
 
 To build the notes, run the following command in the root directory of the repository:

@@ -5,10 +5,6 @@
 #show: book-page.with(title: "大气化学")
 
 
-#show link: it => {
-  set text(fill: blue)
-  underline(it)
-}
 
 
 
