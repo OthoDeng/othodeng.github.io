@@ -28,7 +28,9 @@ I use satellite observations, reanalysis, and numerical models to study *hydrocl
 #block(above: 0.9em)[
   #set text(size: 0.85em)
   #link("mailto:kaihuaideng@nuist.edu.cn")[kaihuaideng\[at\]nuist.edu.cn] \
-  #link("https://github.com/OthoDeng")[GitHub] · #link("https://OttoQwQ.me")[Blog] · #link("https://t.me/AdolescentDelusions")[Academics] · #link("https://www.linkedin.com/in/othodeng/")[LinkedIn]
+  #link("https://github.com/OthoDeng")[GitHub] · #link("https://OttoQwQ.me")[Blog] · #link("https://t.me/AdolescentDelusions")[Academics Posts] · #link("https://www.linkedin.com/in/othodeng/")[LinkedIn] \
+  #link("weixin://dl/chat?GIYSAY3FNZ2HK4TZ")[WeChat] ID: `GIYSAY3FNZ2HK4TZ`\
+  #link("https://t.me/OttoQwQ")[Telegram]  `@OttoQwQ`
 ]
 
 #v(0.7em)
